@@ -1,0 +1,50 @@
+<Page
+    x:Class="Omnarium.Pages.EditorPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Black">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="Black" Padding="4,4">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Content="&#xE0D5;" Style="{StaticResource IconBtn}" Click="Back_Click"/>
+                <TextBlock Grid.Column="1" x:Name="TitleDisplay" FontSize="18" FontWeight="SemiLight" Foreground="White" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="8,0"/>
+                <Button Grid.Column="2" Content="&#xE0A0;" Style="{StaticResource IconBtn}" Click="Preview_Click" Foreground="{ThemeResource PhoneAccentBrush}"/>
+                <Button Grid.Column="3" Content="&#xE105;" Style="{StaticResource IconBtn}" Click="Save_Click"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Background="#0A0A0A" Padding="4,2">
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                <StackPanel Orientation="Horizontal">
+                    <Button Content="H1" Click="Ins" Tag="# " Style="{StaticResource MetroButton}" Width="42" Padding="2" Margin="2,0" BorderThickness="1.5" MinHeight="34"/>
+                    <Button Content="H2" Click="Ins" Tag="## " Style="{StaticResource MetroButton}" Width="42" Padding="2" Margin="2,0" BorderThickness="1.5" MinHeight="34"/>
+                    <Button Content="B" FontWeight="Bold" Click="Wrap" Tag="**" Style="{StaticResource MetroButton}" Width="38" Padding="2" Margin="2,0" BorderThickness="1.5" MinHeight="34"/>
+                    <Button Content="I" FontStyle="Italic" Click="Wrap" Tag="*" Style="{StaticResource MetroButton}" Width="38" Padding="2" Margin="2,0" BorderThickness="1.5" MinHeight="34"/>
+                    <Button Content="~" Click="Wrap" Tag="~~" Style="{StaticResource MetroButton}" Width="38" Padding="2" Margin="2,0" BorderThickness="1.5" MinHeight="34"/>
+                    <Button Content="`" Click="Wrap" Tag="`" Style="{StaticResource MetroButton}" Width="38" Padding="2" Margin="2,0" BorderThickness="1.5" MinHeight="34"/>
+                    <Button Content="[[" Click="InsLink" Style="{StaticResource MetroButton}" Width="42" Padding="2" Margin="2,0" BorderThickness="1.5" MinHeight="34"/>
+                    <Button Content="#" Click="Ins" Tag="#" Style="{StaticResource MetroButton}" Width="38" Padding="2" Margin="2,0" BorderThickness="1.5" MinHeight="34"/>
+                    <Button Content="&#x2022;" Click="Ins" Tag="- " Style="{StaticResource MetroButton}" Width="38" Padding="2" Margin="2,0" BorderThickness="1.5" MinHeight="34"/>
+                    <Button Content="&#x2610;" Click="Ins" Tag="- [ ] " Style="{StaticResource MetroButton}" Width="38" Padding="2" Margin="2,0" BorderThickness="1.5" MinHeight="34"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <TextBox Grid.Row="2" x:Name="EditorBox" AcceptsReturn="True" TextWrapping="Wrap"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto" FontFamily="Consolas" FontSize="16"
+                 Background="Black" Foreground="White" BorderThickness="0" Padding="16,12"
+                 PlaceholderText="markdown..."/>
+    </Grid>
+</Page>

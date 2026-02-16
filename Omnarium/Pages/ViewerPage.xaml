@@ -1,0 +1,47 @@
+<Page
+    x:Class="Omnarium.Pages.ViewerPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Black">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="Black" Padding="4,4">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Content="&#xE0D5;" Style="{StaticResource IconBtn}" Click="Back_Click"/>
+                <TextBlock Grid.Column="1" x:Name="TitleDisplay" FontSize="18" FontWeight="SemiLight" Foreground="White" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="8,0"/>
+                <Button Grid.Column="2" Content="&#xE104;" Style="{StaticResource IconBtn}" Click="Edit_Click" Foreground="{ThemeResource PhoneAccentBrush}"/>
+                <Button Grid.Column="3" Content="&#xE141;" Style="{StaticResource IconBtn}" Click="Pin_Click"/>
+                <Button Grid.Column="4" Content="&#xE1D8;" Style="{StaticResource IconBtn}" Click="PinToStart_Click" Foreground="{ThemeResource PhoneAccentBrush}"/>
+                <Button Grid.Column="5" Content="&#xE107;" Style="{StaticResource IconBtn}" Click="Delete_Click" Foreground="#FF4444"/>
+            </Grid>
+        </Border>
+
+        <WebView Grid.Row="1" x:Name="ContentWebView" DefaultBackgroundColor="Black" ScriptNotify="WebView_ScriptNotify"/>
+
+        <Border Grid.Row="2" x:Name="BacklinksPanel" Background="#0A0A0A" Padding="12,8" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock x:Name="BacklinksLabel" Text="BACKLINKS" FontSize="13" FontWeight="SemiBold" Foreground="{ThemeResource PhoneAccentBrush}" Margin="0,0,0,4" CharacterSpacing="100"/>
+                <ItemsControl x:Name="BacklinksList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Content="{Binding}" Click="Backlink_Click" Background="Transparent" Foreground="{ThemeResource PhoneAccentBrush}" Padding="4,2" Margin="0,1" FontSize="14" BorderThickness="0" HorizontalAlignment="Left"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>

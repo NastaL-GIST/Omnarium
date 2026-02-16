@@ -1,0 +1,78 @@
+<Page
+    x:Class="Omnarium.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Black">
+    <ScrollViewer>
+        <Border Padding="16">
+        <StackPanel>
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Content="&#xE0D5;" Style="{StaticResource IconBtn}" Click="Back_Click"/>
+                <TextBlock Grid.Column="1" x:Name="TitleText" FontSize="28" FontWeight="Light" Foreground="White" VerticalAlignment="Center" Margin="8,0" CharacterSpacing="50"/>
+            </Grid>
+
+            <TextBlock x:Name="LangLabel" FontSize="13" Foreground="{ThemeResource PhoneAccentBrush}" Margin="0,0,0,8" CharacterSpacing="100"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                <Button x:Name="BtnRu" Content="Русский" Click="LangRu_Click" Style="{StaticResource MetroButton}" Width="150" Margin="0,0,8,0"/>
+                <Button x:Name="BtnEn" Content="English" Click="LangEn_Click" Style="{StaticResource MetroButton}" Width="150"/>
+            </StackPanel>
+
+            <Rectangle Height="1" Fill="#1A1A1A" Margin="0,0,0,16"/>
+
+            <TextBlock x:Name="VaultLabel" FontSize="13" Foreground="{ThemeResource PhoneAccentBrush}" Margin="0,0,0,6" CharacterSpacing="100"/>
+            <TextBlock x:Name="VaultPathText" FontSize="12" Foreground="#505050" TextWrapping="Wrap" Margin="0,0,0,2"/>
+            <TextBlock x:Name="VaultStatsText" FontSize="14" Foreground="#B0B0B0" Margin="0,0,0,16"/>
+
+            <TextBlock x:Name="ImportLabel" FontSize="13" Foreground="{ThemeResource PhoneAccentBrush}" Margin="0,0,0,8" CharacterSpacing="100"/>
+            <Button x:Name="ImportFilesBtn" Click="ImportFiles_Click" Style="{StaticResource MetroButton}" Margin="0,0,0,6"/>
+            <Button x:Name="ImportFolderBtn" Click="ImportFolder_Click" Style="{StaticResource MetroButton}" Margin="0,0,0,6"/>
+            <ProgressBar x:Name="ImportProgress" IsIndeterminate="True" Foreground="{ThemeResource PhoneAccentBrush}" Visibility="Collapsed" Margin="0,4"/>
+            <TextBlock x:Name="ImportStatusText" FontSize="13" Foreground="#808080" Margin="0,0,0,16"/>
+
+            <Rectangle Height="1" Fill="#1A1A1A" Margin="0,0,0,16"/>
+
+            <TextBlock x:Name="SyncLabel" FontSize="13" Foreground="{ThemeResource PhoneAccentBrush}" Margin="0,0,0,8" CharacterSpacing="100"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                <Button Content="yandex.disk" Click="PresetYa_Click" Style="{StaticResource MetroButton}" Width="150" Margin="0,0,8,0"/>
+                <Button Content="mail.ru" Click="PresetMail_Click" Style="{StaticResource MetroButton}" Width="150"/>
+            </StackPanel>
+            <TextBlock x:Name="ServerLabel" FontSize="13" Foreground="#808080" Margin="0,6,0,3"/>
+            <TextBox x:Name="ServerBox" PlaceholderText="https://webdav.yandex.ru" FontSize="15" Background="#1A1A1A" Foreground="White" BorderBrush="#404040" Padding="10,8"/>
+            <TextBlock x:Name="LoginLabel" FontSize="13" Foreground="#808080" Margin="0,8,0,3"/>
+            <TextBox x:Name="LoginBox" FontSize="15" Background="#1A1A1A" Foreground="White" BorderBrush="#404040" Padding="10,8"/>
+            <TextBlock x:Name="PasswordLabel" FontSize="13" Foreground="#808080" Margin="0,8,0,3"/>
+            <PasswordBox x:Name="PasswordBox" FontSize="15" Background="#1A1A1A" Foreground="White" BorderBrush="#404040" Padding="10,8"/>
+            <TextBlock x:Name="SyncStatusText" FontSize="14" Foreground="#808080" Margin="0,8,0,8"/>
+            <Button x:Name="SaveTestBtn" Click="SaveTest_Click" Style="{StaticResource AccentButton}" Margin="0,0,0,8"/>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="8"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" x:Name="UploadBtn" Click="Upload_Click" Style="{StaticResource MetroButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE11C;" FontFamily="Segoe UI Symbol" FontSize="16" Margin="0,0,6,0"/>
+                        <TextBlock x:Name="UploadLabel"/>
+                    </StackPanel>
+                </Button>
+                <Button Grid.Column="2" x:Name="DownloadBtn" Click="Download_Click" Style="{StaticResource MetroButton}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE118;" FontFamily="Segoe UI Symbol" FontSize="16" Margin="0,0,6,0"/>
+                        <TextBlock x:Name="DownloadLabel"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+            <Button x:Name="ClearBtn" Click="Logout_Click" Foreground="#FF4444" Background="Transparent" BorderThickness="0" Margin="0,8,0,0" HorizontalAlignment="Left" FontSize="14"/>
+            <Rectangle Height="1" Fill="#1A1A1A" Margin="0,16,0,16"/>
+            <Button x:Name="TestNotesBtn" Click="TestNotes_Click" Style="{StaticResource MetroButton}" Margin="0,0,0,16"/>
+            <TextBlock Text="Omnarium v1.0" FontSize="16" FontWeight="SemiLight" Foreground="White" Margin="0,0,0,2"/>
+            <TextBlock x:Name="AboutText" FontSize="13" Foreground="#505050"/>
+        </StackPanel>
+        </Border>
+    </ScrollViewer>
+</Page>

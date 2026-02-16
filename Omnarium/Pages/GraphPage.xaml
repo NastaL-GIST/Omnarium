@@ -1,0 +1,38 @@
+<Page
+    x:Class="Omnarium.Pages.GraphPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Black">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="Black" Padding="4,4">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Button Grid.Column="0" Content="&#xE0D5;" Style="{StaticResource IconBtn}" Click="Back_Click"/>
+                <TextBlock Grid.Column="1" x:Name="TitleText" FontSize="24" FontWeight="Light" Foreground="White" VerticalAlignment="Center" Margin="8,0" CharacterSpacing="50"/>
+                <TextBlock Grid.Column="2" x:Name="StatsText" FontSize="13" Foreground="#505050" VerticalAlignment="Center" Margin="8,0"/>
+            </Grid>
+        </Border>
+
+        <Canvas Grid.Row="1" x:Name="GraphCanvas" Background="Black"
+                ManipulationMode="TranslateX,TranslateY,TranslateInertia"
+                ManipulationStarted="Canvas_ManipStart"
+                ManipulationDelta="Canvas_ManipDelta"
+                ManipulationCompleted="Canvas_ManipEnd"
+                Tapped="Canvas_Tapped"/>
+
+        <StackPanel Grid.Row="1" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,8,8">
+            <Button Content="&#xE109;" Style="{StaticResource IconBtn}" Click="ZoomIn_Click" Background="#2A2A2A" Width="48" Height="48" Padding="0" Margin="0,0,0,4"/>
+            <Button Content="&#xE108;" Style="{StaticResource IconBtn}" Click="ZoomOut_Click" Background="#2A2A2A" Width="48" Height="48" Padding="0" Margin="0,0,0,4"/>
+            <Button Content="&#xE1A8;" Style="{StaticResource IconBtn}" Click="FitAll_Click" Background="#2A2A2A" Width="48" Height="48" Padding="0"/>
+        </StackPanel>
+    </Grid>
+</Page>
