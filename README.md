@@ -2,8 +2,6 @@
 
 Local Markdown knowledge base for Windows Phone 8.1.
 
----
-
 ## Features
 
 **Notes**
